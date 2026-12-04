@@ -177,6 +177,8 @@ h1, h2 { font-weight: 600; margin: 0; }
 .flow .fv-unit { font-size: 0.68em; font-weight: 500; fill: var(--muted); }
 .flow .node .fl { fill: currentColor; font-weight: 600; }
 .flow .room-t { font: 600 17px var(--font-num); fill: var(--text); }
+.flow .pv-sum, .flow .outdoor { cursor: pointer; }
+.flow .pv-sum.sel .hit, .flow .outdoor.sel .hit, .flow .pv-sum:focus-visible .hit, .flow .outdoor:focus-visible .hit { fill: color-mix(in srgb, var(--text) 10%, transparent); }
 .flow .room-s { font: 500 11.5px var(--font-num); fill: var(--muted); }
 .flow .room-s.warn { fill: var(--c-warn); }
 .flow .warmth, .flow .warmth .fv-unit { fill: var(--c-warmth); }

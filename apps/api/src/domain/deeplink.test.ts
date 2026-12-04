@@ -6,7 +6,8 @@ describe('Deep-Links aus Push-Mitteilungen', () => {
   it('Knoten und Geräte werden erkannt, unbekannte Ziele nicht', () => {
     expect(parseDetail('?detail=node:battery')).toEqual({ kind: 'node', id: 'battery' });
     expect(parseDetail('?detail=appliance:backrohr')).toEqual({ kind: 'appliance', id: 'backrohr' });
-    expect(parseDetail('?detail=node:pv')).toBeNull(); // „pv“ ist kein Knoten
+    expect(parseDetail('?detail=node:outdoor')).toEqual({ kind: 'node', id: 'outdoor' });
+    expect(parseDetail('?detail=node:unbekannt')).toBeNull(); // kein Knoten
     expect(parseDetail('?detail=node:evil<script>')).toBeNull();
     expect(parseDetail('')).toBeNull();
   });

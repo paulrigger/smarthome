@@ -144,11 +144,11 @@ Module:
    „Mehr: …“ → Seite, Haushalt springt per `location.state.section` zu `#haushalt` im Verlauf). Abgeleitete Keys dafür: `pvDirect`, `pvDirect.power`,
    `gridImport/gridExport/batteryCharge/batteryDischarge.power`; max. 12 Keys je Abfrage (`MAX_SERIES_KEYS`)); Live-Leistung nur bei `view.isLive`, sonst nur kWh.
    Darstellung wählbar unter Einstellungen (pro Gerät, localStorage `overviewStyle`, `apps/web/src/overviewStyle.ts`):
-   - **Haus** (Standard) `components/EnergyFlow.tsx` – Gebäudeschnitt, inspiriert von `docs/eink-reference.png`
+   - **Haus** `components/EnergyFlow.tsx` – Gebäudeschnitt, inspiriert von `docs/eink-reference.png`
    - **Energiefluss** `components/FlowSankey.tsx` – Sankey PV/Akku/Netz → Einspeisung/Akku laden/Haus (Bänder ∝ kWh),
      darunter Hausverbrauch- und Wärme-Balken; heute zusätzlich Live-Leiste
    - **Haus im Zentrum** `components/FlowHub.tsx` – Hub, Linien ∝ Leistung (live, Flusspunkte) bzw. kWh, KPI-Karten
-   - **Hausmodell** `components/FlowModel.tsx` (Mockup E, `docs/mockups/gen_e.py`) – Linienmodell `src/assets/haus-sw.svg`
+   - **Hausmodell** (Standard) `components/FlowModel.tsx` (Mockup E, `docs/mockups/gen_e.py`) – Linienmodell `src/assets/haus-sw.svg`
      (Kopie von `docs/model/haus-sw.svg`, weil `docs/` nicht im Docker-Build ist → bei Modelländerung kopieren und
      `MODEL_ANCHORS_RAW` in `flow.ts` aus `docs/model/anchors.py` neu übernehmen). Knoten wie in der Haus-Grafik (runde Icons,
      SoC-Ring Akku/Auto, ausgeblendet wenn Ladestand > 12 h alt: `SOC_MAX_AGE_MS`), Reihenfolge im Uhrzeigersinn nach Pauls Vorgabe: WP (oben links, Text darunter), Speicher, Solarthermie, PV Dach,

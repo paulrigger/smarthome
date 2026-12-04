@@ -9,7 +9,7 @@ export const OVERVIEW_STYLES: { id: OverviewStyle; name: string; note: string }[
   { id: 'model', name: 'Hausmodell', note: 'Linienmodell von Haus und Carport, Flüsse zu den Anlagen am Modell; PV- und Wärme-Kette.' },
 ];
 
-export const DEFAULT_OVERVIEW_STYLE: OverviewStyle = 'house';
+export const DEFAULT_OVERVIEW_STYLE: OverviewStyle = 'model';
 const KEY = 'overviewStyle';
 
 export function loadOverviewStyle(): OverviewStyle {

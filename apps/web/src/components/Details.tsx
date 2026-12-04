@@ -15,6 +15,8 @@ interface Props {
 const TITLES: Record<NodeId, string> = {
   pvRoof: 'PV Hausdach',
   pvCarport: 'PV Carport',
+  pv: 'PV gesamt',
+  outdoor: 'Außentemperatur',
   carport: 'Carport',
   solarThermal: 'Solarthermie',
   battery: 'Akku',
@@ -24,7 +26,7 @@ const TITLES: Record<NodeId, string> = {
   house: 'Haus',
 };
 const COLORS: Record<NodeId, string> = {
-  pvRoof: 'var(--c-sun)', pvCarport: 'var(--c-sun)', carport: 'var(--text)', solarThermal: 'var(--c-warmth)', battery: 'var(--c-battery)', grid: 'var(--c-grid)',
+  pvRoof: 'var(--c-sun)', pvCarport: 'var(--c-sun)', pv: 'var(--c-sun)', outdoor: 'var(--c-battery)', carport: 'var(--text)', solarThermal: 'var(--c-warmth)', battery: 'var(--c-battery)', grid: 'var(--c-grid)',
   heatpump: 'var(--c-heat)', car: 'var(--c-car)', house: 'var(--text)',
 };
 
@@ -69,6 +71,16 @@ export function Details({ id, live, summary, view }: Props) {
       if (isLive) add('Leistung', join(power(l?.power.pvCarport)));
       add(`Erzeugt ${per}`, join(energy(e?.pvCarport)));
       add('PV gesamt (Dach + Carport)', join(energy(e?.pv)), true);
+      break;
+    case 'pv':
+      if (isLive) add('Leistung', join(power(l?.power.pv)));
+      add(`Erzeugt ${per}`, join(energy(e?.pv)));
+      add('Dach', join(energy(e?.pvRoof)), true);
+      add('Carport', join(energy(e?.pvCarport)), true);
+      add('Eigenverbrauch gesamt', pct(summary?.kpi.selfConsumption));
+      break;
+    case 'outdoor':
+      if (isLive) add('Außen jetzt', num(l?.outdoorTemp, 1, '°C'));
       break;
     case 'carport': {
       if (isLive) {

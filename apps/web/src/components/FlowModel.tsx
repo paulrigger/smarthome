@@ -203,7 +203,6 @@ function HeatLabels({ live, isLive, hpOn }: { live: LiveSnapshot | null; isLive:
   // Vorlauf über dem Scheitel der Kette WP → Speicher (WP oben links, Speicher rechts daneben)
   const vx = (hp.x + tank.x) / 2 - 4, vy = (hp.y + tank.y) / 2 - 18;
   const [sx, sy] = modelAnchor('solar');
-  const [bx, by] = modelAnchor('battery'); // Außentemperatur im Garten, links über dem Akku im Modell
   const h = live?.heatpump;
   return (
     <g className="mlabels">
@@ -215,12 +214,6 @@ function HeatLabels({ live, isLive, hpOn }: { live: LiveSnapshot | null; isLive:
       )}
       {isLive && live?.solarThermal.collectorTemp != null && (
         <text x={sx + 6} y={sy - 5} className="fv fv-sm mwarm">{num(live.solarThermal.collectorTemp, 0, '°C')}</text>
-      )}
-      {isLive && live?.outdoorTemp != null && (
-        <>
-          <text x={bx + 38} y={by - 60} textAnchor="end" className="fl mtiny">außen</text>
-          <text x={bx + 38} y={by - 46} textAnchor="end" className="fv fv-sm">{num(live.outdoorTemp, 1, '°C')}</text>
-        </>
       )}
     </g>
   );
@@ -300,6 +293,24 @@ export function FlowModel({ live, summary, isLive, th = DEFAULT_THRESHOLDS, sele
         )}
 
         {/* Anlagen im Modell antippbar (am Ankerpunkt, 44 px) → gleiches Popup wie der Knoten */}
+        {/* PV gesamt oben rechts (frei über dem Modell) und Außentemperatur am Garten – antippbar → Popup wie in der Haus-Grafik */}
+        <g className={`pv-sum${selected === 'pv' ? ' sel' : ''}`} aria-label="PV gesamt – Details" {...press(() => onSelect('pv'))}>
+          <rect x={282} y={2} width={76} height={70} rx={8} className="hit" />
+          <text x={352} y={18} textAnchor="end" className="fl">PV gesamt</text>
+          {isLive && <Value f={power(live?.power.pv)} x={352} y={40} anchor="end" big />}
+          <text x={352} y={isLive ? 58 : 40} textAnchor="end" className="fv fv-sm">{join(energy(e?.pv))}</text>
+        </g>
+        {isLive && live?.outdoorTemp != null && (() => {
+          const [bx, by] = modelAnchor('battery');
+          return (
+            <g className={`outdoor${selected === 'outdoor' ? ' sel' : ''}`} aria-label="Außentemperatur – Details" {...press(() => onSelect('outdoor'))}>
+              <rect x={bx - 44} y={by - 72} width={86} height={40} rx={8} className="hit" />
+              <text x={bx + 38} y={by - 60} textAnchor="end" className="fl mtiny">außen</text>
+              <text x={bx + 38} y={by - 46} textAnchor="end" className="fv fv-sm">{num(live.outdoorTemp, 1, '°C')}</text>
+            </g>
+          );
+        })()}
+
         {MODEL_NODES.map((n) => {
           const g = GEO.links[n.id];
           if (!g) return null;

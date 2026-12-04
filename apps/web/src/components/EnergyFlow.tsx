@@ -5,7 +5,7 @@ import type { ComponentType, KeyboardEvent, SVGProps } from 'react';
 import { energyShort as energy, join, num, power, type Fmt } from '../format';
 import { Battery, Car, HeatPump, Panel, Pylon, Sun } from './Icons';
 
-export type NodeId = 'pvRoof' | 'pvCarport' | 'solarThermal' | 'battery' | 'grid' | 'heatpump' | 'car' | 'house' | 'carport';
+export type NodeId = 'pvRoof' | 'pvCarport' | 'pv' | 'outdoor' | 'solarThermal' | 'battery' | 'grid' | 'heatpump' | 'car' | 'house' | 'carport';
 
 interface Props {
   live: LiveSnapshot | null;
@@ -37,7 +37,7 @@ const carportRoofY = (x: number) => CP.roofL + ((x - CP.left) / (CP.right - CP.l
 type Icon = ComponentType<SVGProps<SVGSVGElement> & { size?: number }>;
 
 interface NodeDef {
-  id: Exclude<NodeId, 'house' | 'carport'>;
+  id: Exclude<NodeId, 'house' | 'carport' | 'pv' | 'outdoor'>;
   label: string;
   x: number;
   y: number;
@@ -285,11 +285,22 @@ export function EnergyFlow({ live, summary, isLive, th = DEFAULT_THRESHOLDS, sel
         <Value f={energy(summary?.energy.heatpumpHeat)} x={70} y={isLive ? 328 : 318} anchor="middle" className={isLive ? 'warmth' : 'warmth strong'} />
       </g>
 
-      {/* Außentemperatur */}
-      {isLive && <>
-      <text x={374} y={92} textAnchor="end" className="fl">Außen</text>
-      <text x={374} y={112} textAnchor="end" className="room-t">{num(live?.outdoorTemp, 1, '°C')}</text>
-      </>}
+      {/* PV gesamt (Dach + Carport): Leistung live, sonst Energie – antippbar → Verlauf */}
+      <g className={`pv-sum${selected === 'pv' ? ' sel' : ''}`} aria-label="PV gesamt – Details" {...press(() => onSelect('pv'))}>
+        <rect x={296} y={26} width={82} height={66} rx={8} className="hit" />
+        <text x={374} y={40} textAnchor="end" className="fl">PV gesamt</text>
+        {isLive && <Value f={power(live?.power.pv)} x={374} y={62} anchor="end" big />}
+        <text x={374} y={isLive ? 80 : 62} textAnchor="end" className="fv fv-sm">{join(energy(summary?.energy.pv))}</text>
+      </g>
+
+      {/* Außentemperatur – antippbar → Verlauf */}
+      {isLive && (
+        <g className={`outdoor${selected === 'outdoor' ? ' sel' : ''}`} aria-label="Außentemperatur – Details" {...press(() => onSelect('outdoor'))}>
+          <rect x={296} y={100} width={82} height={44} rx={8} className="hit" />
+          <text x={374} y={112} textAnchor="end" className="fl">Außen</text>
+          <text x={374} y={132} textAnchor="end" className="room-t">{num(live?.outdoorTemp, 1, '°C')}</text>
+        </g>
+      )}
 
       {/* Knoten */}
       {NODES.map((n) => {

@@ -2,7 +2,7 @@
 // Ziel-URLs stehen in alerts.ts (url-Feld). Rein, getestet in apps/api/src/domain/deeplink.test.ts.
 
 /** Knoten, die im Hausmodell antippbar sind (EnergyFlow/FlowModel) */
-export const DETAIL_NODES = ['pvRoof', 'pvCarport', 'solarThermal', 'battery', 'grid', 'heatpump', 'car', 'house', 'carport'] as const;
+export const DETAIL_NODES = ['pvRoof', 'pvCarport', 'pv', 'outdoor', 'solarThermal', 'battery', 'grid', 'heatpump', 'car', 'house', 'carport'] as const;
 
 export type Detail = { kind: 'node'; id: string } | { kind: 'appliance'; id: string };
 

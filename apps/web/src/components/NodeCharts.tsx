@@ -5,7 +5,7 @@ import type { NodeId } from './EnergyFlow';
 
 type Fmt = (v: number | null) => string;
 interface LineSpec { title: string; unit: string; format: Fmt; series: SeriesSpec[] }
-interface NodeSpec { bars: SeriesSpec[]; stacked?: boolean; lines: LineSpec[] }
+interface NodeSpec { bars?: SeriesSpec[]; stacked?: boolean; lines: LineSpec[] }
 
 const C = {
   sun: 'var(--c-sun)', grid: 'var(--c-grid)', battery: 'var(--c-battery)', car: 'var(--c-car)',
@@ -16,6 +16,12 @@ const W = (title: string, ...series: SeriesSpec[]): LineSpec => ({ title, unit: 
 const T = (title: string, ...series: SeriesSpec[]): LineSpec => ({ title, unit: '°C', format: fmtTemp, series });
 
 const SPECS: Record<NodeId, NodeSpec> = {
+  pv: {
+    bars: [s('pvRoof', 'PV Dach', C.sun), s('pvCarport', 'PV Carport', C.battery)],
+    stacked: true,
+    lines: [W('Leistung', s('pv.power', 'PV gesamt', C.sun))],
+  },
+  outdoor: { lines: [T('Außentemperatur', s('outdoor.temp', 'Außen', C.battery))] },
   pvRoof: { bars: [s('pvRoof', 'PV Dach', C.sun)], lines: [W('Leistung', s('pvRoof.power', 'PV Dach', C.sun))] },
   pvCarport: { bars: [s('pvCarport', 'PV Carport', C.sun)], lines: [W('Leistung', s('pvCarport.power', 'PV Carport', C.sun))] },
   solarThermal: {
@@ -60,10 +66,10 @@ const SPECS: Record<NodeId, NodeSpec> = {
 const BAR_TITLE = { day: 'Energie je Stunde', month: 'Energie je Tag', year: 'Energie je Monat', all: 'Energie je Jahr' } as const;
 const LINE_SUFFIX = { day: '', month: ' · Stundenmittel', year: ' · Tagesmittel', all: ' · Monatsmittel' } as const;
 
-function Bars({ spec, view }: { spec: NodeSpec; view: View }) {
-  const { data, error } = useSeries('energy', spec.bars.map((b) => b.key), view);
+function Bars({ bars, stacked, view }: { bars: SeriesSpec[]; stacked?: boolean; view: View }) {
+  const { data, error } = useSeries('energy', bars.map((b) => b.key), view);
   if (error) return <p className="chart-error">Diagramm konnte nicht geladen werden.</p>;
-  return <BarChart data={data} series={spec.bars} title={BAR_TITLE[view.period]} unit="kWh" stacked={spec.stacked} />;
+  return <BarChart data={data} series={bars} title={BAR_TITLE[view.period]} unit="kWh" stacked={stacked} />;
 }
 
 function Lines({ line, view }: { line: LineSpec; view: View }) {
@@ -76,7 +82,7 @@ export function NodeCharts({ id, view }: { id: NodeId; view: View }) {
   const spec = SPECS[id];
   return (
     <div className="charts">
-      <Bars spec={spec} view={view} />
+      {spec.bars && <Bars bars={spec.bars} stacked={spec.stacked} view={view} />}
       {spec.lines.map((l) => (
         <Lines key={l.title} line={l} view={view} />
       ))}
