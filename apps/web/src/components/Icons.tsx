@@ -55,6 +55,9 @@ export const Chart = ({ size, ...p }: P) => (
 export const Close = ({ size, ...p }: P) => (
   <svg {...base(size)} {...p}><path d="M6 6l12 12M18 6 6 18" /></svg>
 );
+export const Bug = ({ size, ...p }: P) => (
+  <svg {...base(size)} {...p}><path d="M8 2.5 9.8 4.3M16 2.5l-1.8 1.8" /><rect x="6" y="7" width="12" height="13.5" rx="6" /><path d="M12 7v13.5M3 12h3M18 12h3M3 18l3-2M21 18l-3-2M3 7.5l3 1.5M21 7.5l-3 1.5" /></svg>
+);
 
 // ---------- Geräte ----------
 export const Coffee = ({ size, ...p }: P) => (

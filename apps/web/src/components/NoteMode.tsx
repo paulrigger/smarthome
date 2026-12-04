@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { api } from '../data';
-import { Close } from './Icons';
+import { Bug, Close } from './Icons';
 import { NoteArrows } from './NoteMarks';
 
 /** Notizen-Modus wie bei den App-Symbolen auf dem iPhone: Knopf „Notizen“ lässt die Pfeile wackeln. Ziehen = verschieben, Tippen = bearbeiten, × = löschen, „Fertig“ beendet. Freie Stelle antippen = neue Notiz. */
@@ -157,8 +157,9 @@ export function NoteMode() {
         </button>
       )}
       {!live && !sheetOpen && (
-        <button type="button" className="note-ui note-fab" onClick={() => setLive(true)}>
-          Notizen{notes.length ? ` · ${notes.length}` : ''}
+        <button type="button" className="note-ui note-fab" onClick={() => setLive(true)} aria-label={notes.length ? `Notizen, ${notes.length} offen` : 'Notizen'} title="Notizen">
+          <Bug size={22} />
+          {notes.length > 0 && <span className="note-count">{notes.length}</span>}
         </button>
       )}
       {pick && (
