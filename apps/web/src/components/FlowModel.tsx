@@ -295,10 +295,10 @@ export function FlowModel({ live, summary, isLive, th = DEFAULT_THRESHOLDS, sele
         {/* Anlagen im Modell antippbar (am Ankerpunkt, 44 px) → gleiches Popup wie der Knoten */}
         {/* PV gesamt oben rechts (frei über dem Modell) und Außentemperatur am Garten – antippbar → Popup wie in der Haus-Grafik */}
         <g className={`pv-sum${selected === 'pv' ? ' sel' : ''}`} aria-label="PV gesamt – Details" {...press(() => onSelect('pv'))}>
-          <rect x={282} y={2} width={76} height={70} rx={8} className="hit" />
-          <text x={352} y={18} textAnchor="end" className="fl">PV gesamt</text>
-          {isLive && <Value f={power(live?.power.pv)} x={352} y={40} anchor="end" big />}
-          <text x={352} y={isLive ? 58 : 40} textAnchor="end" className="fv fv-sm">{join(energy(e?.pv))}</text>
+          <rect x={282} y={24} width={76} height={70} rx={8} className="hit" />
+          <text x={352} y={38} textAnchor="end" className="fl">PV gesamt</text>
+          {isLive && <Value f={power(live?.power.pv)} x={352} y={60} anchor="end" big />}
+          <text x={352} y={isLive ? 78 : 60} textAnchor="end" className="fv fv-sm">{join(energy(e?.pv))}</text>
         </g>
         {isLive && live?.outdoorTemp != null && (() => {
           const [bx, by] = modelAnchor('battery');
