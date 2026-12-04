@@ -1,10 +1,10 @@
-import { useSeries } from '../data';
+import { useSeries, useTempForecast } from '../data';
 import type { View } from '../view';
 import { BarChart, LineChart, fmtNum, fmtPct, fmtPower, fmtPpm, fmtTemp, type SeriesSpec } from './Charts';
 import type { NodeId } from './EnergyFlow';
 
 type Fmt = (v: number | null) => string;
-interface LineSpec { title: string; unit: string; format: Fmt; series: SeriesSpec[] }
+interface LineSpec { title: string; unit: string; format: Fmt; series: SeriesSpec[]; forecast?: boolean }
 interface NodeSpec { bars?: SeriesSpec[]; stacked?: boolean; lines: LineSpec[] }
 
 const C = {
@@ -21,7 +21,7 @@ const SPECS: Record<NodeId, NodeSpec> = {
     stacked: true,
     lines: [W('Leistung', s('pv.power', 'PV gesamt', C.sun))],
   },
-  outdoor: { lines: [T('Außentemperatur', s('outdoor.temp', 'Außen', C.battery))] },
+  outdoor: { lines: [{ ...T('Außentemperatur', s('outdoor.temp', 'Außen', C.battery)), forecast: true }] },
   pvRoof: { bars: [s('pvRoof', 'PV Dach', C.sun)], lines: [W('Leistung', s('pvRoof.power', 'PV Dach', C.sun))] },
   pvCarport: { bars: [s('pvCarport', 'PV Carport', C.sun)], lines: [W('Leistung', s('pvCarport.power', 'PV Carport', C.sun))] },
   solarThermal: {
@@ -74,8 +74,11 @@ function Bars({ bars, stacked, view }: { bars: SeriesSpec[]; stacked?: boolean; 
 
 function Lines({ line, view }: { line: LineSpec; view: View }) {
   const { data, error } = useSeries('gauge', line.series.map((x) => x.key), view);
+  // Prognose nur in der Tagesansicht (Stundenwerte ab jetzt); in anderen Zeiträumen entfällt sie
+  const fc = useTempForecast(!!line.forecast && view.period === 'day');
   if (error) return <p className="chart-error">Diagramm konnte nicht geladen werden.</p>;
-  return <LineChart data={data} series={line.series} title={line.title + LINE_SUFFIX[view.period]} unit={line.unit} format={line.format} />;
+  const forecast = line.forecast && fc && fc.configured ? { t: fc.t, values: fc.c, label: 'Prognose', color: C.battery } : null;
+  return <LineChart data={data} series={line.series} title={line.title + LINE_SUFFIX[view.period]} unit={line.unit} format={line.format} forecast={forecast} />;
 }
 
 export function NodeCharts({ id, view }: { id: NodeId; view: View }) {

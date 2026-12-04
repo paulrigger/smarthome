@@ -262,6 +262,9 @@ export function forecast(hist: ForecastHistory, rad: ForecastRadiation, car: Car
 /** Antwort von GET /api/forecast */
 export type ForecastResponse = ({ configured: true } & PvForecast) | { configured: false; reason: string };
 
+/** Antwort von GET /api/forecast/temp: stündliche Außentemperatur ab der laufenden Stunde (~48 h), t = Stundenbeginn (ms) */
+export type TempForecastResponse = { configured: true; t: number[]; c: (number | null)[] } | { configured: false; reason: string };
+
 /** Demo-Einstrahlung (Mock/Tests): Sinusbogen 7–17 Uhr, Wolken und Temperatur je Tag deterministisch. */
 export function mockRadiation(from: number, hours: number): ForecastRadiation {
   const t: number[] = [], ghi: (number | null)[] = [], temp: (number | null)[] = [];

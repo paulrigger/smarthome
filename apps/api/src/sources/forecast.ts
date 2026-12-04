@@ -1,7 +1,7 @@
 // PV-Prognose (Open-Meteo, gratis, ohne Schlüssel) + Lade-Empfehlung fürs Auto. Rechnung rein in packages/shared/src/pvforecast.ts.
 // Standort nur aus der .env (FORECAST_LAT / FORECAST_LON), nie im Repo.
 import type { FastifyInstance } from 'fastify';
-import { forecast, localDate, mockRadiation, type ForecastHistory, type ForecastRadiation, type ForecastResponse, type LiveSnapshot, type SeriesData } from '@smarthome/shared';
+import { forecast, localDate, mockRadiation, type ForecastHistory, type ForecastRadiation, type ForecastResponse, type LiveSnapshot, type SeriesData, type TempForecastResponse } from '@smarthome/shared';
 import type { DataService } from '../service';
 
 export interface ForecastOptions {
@@ -83,12 +83,30 @@ export function openForecast(svc: DataService, live: () => Promise<LiveSnapshot>
     return { configured: true, ...f };
   }
 
+  /** Stündliche Außentemperatur (Open-Meteo, gleiche Quelle wie die Historie) von der laufenden Stunde bis +48 h. */
+  async function temperature(now: number): Promise<TempForecastResponse> {
+    if (!o.mock && (o.lat === undefined || o.lon === undefined))
+      return { configured: false, reason: 'FORECAST_LAT / FORECAST_LON fehlen in der .env' };
+    const rad = await radiation(now);
+    const from = Math.floor(now / H) * H, to = now + 48 * H;
+    const idx = rad.t.map((_, i) => i).filter((i) => rad.t[i] >= from && rad.t[i] <= to);
+    return { configured: true, t: idx.map((i) => rad.t[i]), c: idx.map((i) => rad.temp[i] ?? null) };
+  }
+
   function routes(app: FastifyInstance) {
     app.get('/api/forecast', async (_req, reply) => {
       try {
         return await get();
       } catch (e) {
         o.log(`forecast: ${(e as Error).message}`);
+        return reply.code(502).send({ error: (e as Error).message });
+      }
+    });
+    app.get('/api/forecast/temp', async (_req, reply) => {
+      try {
+        return await temperature(Date.now());
+      } catch (e) {
+        o.log(`forecast temp: ${(e as Error).message}`);
         return reply.code(502).send({ error: (e as Error).message });
       }
     });

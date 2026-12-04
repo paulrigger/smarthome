@@ -307,7 +307,10 @@ export function BarChart({ data, series: all, title, unit = 'kWh', format = fmtE
 
 // ------------------------------------------------------------------ Linien
 
-export function LineChart({ data, series: all, title, unit, format = fmtNum, height = 140, compare, ...tg }: Props & Toggle & { compare?: Compare | null }) {
+/** Prognose als gestrichelte Linie: Stundenwerte (ms) auf die Buckets der Serie abgebildet. */
+export interface ForecastLine { t: number[]; values: (number | null)[]; label: string; color: string }
+
+export function LineChart({ data, series: all, title, unit, format = fmtNum, height = 140, compare, forecast, ...tg }: Props & Toggle & { compare?: Compare | null; forecast?: ForecastLine | null }) {
   const n = data?.t.length ?? 0;
   const hv = useHover(n);
   const H = height;
@@ -317,11 +320,22 @@ export function LineChart({ data, series: all, title, unit, format = fmtNum, hei
   const offKey = [...off].join();
   const series = useMemo(() => all.filter((s) => !off.has(s.key)), [all, offKey]); // eslint-disable-line react-hooks/exhaustive-deps
   const cd = compare?.data && !off.has(CMP) ? compare.data : null;
+  // Prognosepunkte im sichtbaren Zeitraum; f = Bucket-Index (fraktional)
+  const fcPts = useMemo(() => {
+    if (!forecast || !data || n < 2) return [];
+    const t0 = Date.parse(data.t[0]), t1 = Date.parse(data.t[n - 1]);
+    const step = (t1 - t0) / (n - 1);
+    if (!(step > 0)) return [];
+    return forecast.t
+      .map((t, i) => ({ f: (t - t0) / step, v: forecast.values[i] ?? null }))
+      .filter((p): p is { f: number; v: number } => p.v !== null && p.f >= -0.5 && p.f <= n - 0.5);
+  }, [forecast, data, n]);
 
   const range = useMemo(() => {
     let lo = Infinity, hi = -Infinity;
     for (const d of cd ? [data, cd] : [data])
       for (const s of series) for (const v of (d?.values[s.key] ?? []).slice(0, n)) if (v !== null) { lo = Math.min(lo, v); hi = Math.max(hi, v); }
+    for (const p of fcPts) { lo = Math.min(lo, p.v); hi = Math.max(hi, p.v); }
     if (!Number.isFinite(lo)) return { lo: 0, hi: 1 };
     // Leistung/Prozent ab 0, Temperaturen eng um die Daten
     if (unit === 'W' || unit === '%' || unit === 'ppm') {
@@ -333,7 +347,7 @@ export function LineChart({ data, series: all, title, unit, format = fmtNum, hei
     }
     const pad = Math.max(1, (hi - lo) * 0.15);
     return { lo: Math.floor(lo - pad), hi: Math.ceil(hi + pad) };
-  }, [data, cd, n, series, unit]);
+  }, [data, cd, n, series, unit, fcPts]);
 
   if (!data) return <Frame title={title} readout=""><Empty text="Lade …" /></Frame>;
 
@@ -341,6 +355,9 @@ export function LineChart({ data, series: all, title, unit, format = fmtNum, hei
   const x = (i: number) => PAD.l + ((i + 0.5) / n) * plotW;
   const y = (v: number) => PAD.t + plotH - ((v - range.lo) / (range.hi - range.lo)) * plotH;
   const hi = hv.i;
+  // Prognosepunkt nahe am Zeigerpunkt (höchstens eine halbe Stunde entfernt)
+  const fcNear = hi === null || !fcPts.length ? null : fcPts.reduce((b, p) => (Math.abs(p.f - hi) < Math.abs(b.f - hi) ? p : b));
+  const fcShow = fcNear && hi !== null && Math.abs(fcNear.f - hi) <= n / 48 ? fcNear : null;
   // letzter vorhandener Wert als Standard-Readout
   const lastIdx = (() => {
     for (let i = n - 1; i >= 0; i--) if (series.some((s) => data.values[s.key]?.[i] !== null)) return i;
@@ -389,6 +406,9 @@ export function LineChart({ data, series: all, title, unit, format = fmtNum, hei
         {series.map((s) => (
           <path key={s.key} d={path(s.key)} fill="none" stroke={s.color} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
         ))}
+        {forecast && fcPts.length > 1 && (
+          <path d={fcPts.map((p, k) => `${k ? 'L' : 'M'}${x(p.f).toFixed(1)} ${y(p.v).toFixed(1)}`).join('')} fill="none" stroke={forecast.color} strokeWidth={2} className="chart-cmp-line" />
+        )}
         {hi !== null && (
           <g>
             <line x1={x(hi)} x2={x(hi)} y1={PAD.t} y2={PAD.t + plotH} className="chart-cross" />
@@ -406,11 +426,12 @@ export function LineChart({ data, series: all, title, unit, format = fmtNum, hei
           rows={[
             ...series.map((s) => ({ color: s.color, label: s.label, value: format(nearest(data.values[s.key] ?? [], hi)) })),
             ...(cd ? series.map((s) => ({ color: CMP_SWATCH, label: `${s.label} ${compare!.label}`, value: format(nearest(cd.values[s.key] ?? [], hi)) })) : []),
+            ...(forecast && fcShow ? [{ color: CMP_SWATCH, label: forecast.label, value: format(fcShow.v) }] : []),
           ]}
         />
       )}
       </div>
-      <Legend series={all} values={legendValues} format={format} off={off} onToggle={toggle} cmp={compare && { label: compare.label }} />
+      <Legend series={all} values={legendValues} format={format} off={off} onToggle={toggle} cmp={forecast ? { label: forecast.label } : compare && { label: compare.label }} />
     </Frame>
   );
 }

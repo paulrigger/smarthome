@@ -1,5 +1,6 @@
 import type { EnergySummary, LiveSnapshot } from '@smarthome/shared';
 import { shortLabel, type View } from '../view';
+import { useSeries } from '../data';
 import { NodeCharts } from './NodeCharts';
 import type { ReactNode } from 'react';
 import { energy, join, num, pct, power } from '../format';
@@ -36,6 +37,23 @@ function Row({ k, v, sub }: { k: string; v: ReactNode; sub?: boolean }) {
       <dt>{k}</dt>
       <dd>{v}</dd>
     </div>
+  );
+}
+
+/** Minimum, Maximum und Mittel der Außentemperatur im Zeitraum (aus den Gauge-Buckets; Monat/Jahr/Gesamt: Tages-/Monatsmittel). */
+function OutdoorStats({ view }: { view: View }) {
+  const { data } = useSeries('gauge', ['outdoor.temp'], view);
+  const vals = (data?.values['outdoor.temp'] ?? []).filter((v): v is number => v !== null && v !== undefined);
+  if (!vals.length) return <Row k="Min / Max / Ø" v="–" />;
+  const min = vals.reduce((a, b) => Math.min(a, b), Infinity);
+  const max = vals.reduce((a, b) => Math.max(a, b), -Infinity);
+  const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
+  return (
+    <>
+      <Row k="Minimum" v={num(min, 1, '°C')} />
+      <Row k="Maximum" v={num(max, 1, '°C')} />
+      <Row k="Mittel" v={num(avg, 1, '°C')} />
+    </>
   );
 }
 
@@ -153,7 +171,10 @@ export function Details({ id, live, summary, view }: Props) {
   return (
     <section className="details" style={{ ['--accent' as string]: COLORS[id] }}>
       <h2>{TITLES[id]} <span>{shortLabel(view)}</span></h2>
-      <dl>{rows}</dl>
+      <dl>
+        {rows}
+        {id === 'outdoor' && <OutdoorStats view={view} />}
+      </dl>
       <NodeCharts id={id} view={view} />
     </section>
   );
