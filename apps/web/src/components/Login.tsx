@@ -42,7 +42,7 @@ export function Login() {
   return (
     <div className="login">
       <form onSubmit={submit}>
-        <img src="icon.svg" alt="" width={72} height={72} />
+        <img src="icon-192.png" alt="" width={72} height={72} />
         <h1>Flux</h1>
         <p>Einmal anmelden – das Gerät bleibt angemeldet.</p>
         {/* username-Feld hilft dem iOS-Schlüsselbund beim Speichern */}
