@@ -1,0 +1,100 @@
+Dez 12 10:55:52 systapi2 systemd[1]: Finished smarthome-sync.service - Smarthome App: git pull, deploy, status report.
+Dez 12 11:00:48 systapi2 systemd[1]: Starting smarthome-sync.service - Smarthome App: git pull, deploy, status report...
+Dez 12 11:01:02 systapi2 env[704244]: report pushed
+Dez 12 11:01:02 systapi2 systemd[1]: smarthome-sync.service: Deactivated successfully.
+Dez 12 11:01:02 systapi2 systemd[1]: Finished smarthome-sync.service - Smarthome App: git pull, deploy, status report.
+Dez 12 11:01:02 systapi2 systemd[1]: smarthome-sync.service: Consumed 33.788s CPU time.
+Dez 12 11:05:48 systapi2 systemd[1]: Starting smarthome-sync.service - Smarthome App: git pull, deploy, status report...
+Dez 12 11:05:53 systapi2 systemd[1]: smarthome-sync.service: Deactivated successfully.
+Dez 12 11:05:53 systapi2 systemd[1]: Finished smarthome-sync.service - Smarthome App: git pull, deploy, status report.
+Dez 12 11:10:50 systapi2 systemd[1]: Starting smarthome-sync.service - Smarthome App: git pull, deploy, status report...
+Dez 12 11:10:54 systapi2 systemd[1]: smarthome-sync.service: Deactivated successfully.
+Dez 12 11:10:54 systapi2 systemd[1]: Finished smarthome-sync.service - Smarthome App: git pull, deploy, status report.
+Dez 12 11:15:50 systapi2 systemd[1]: Starting smarthome-sync.service - Smarthome App: git pull, deploy, status report...
+Dez 12 11:15:54 systapi2 systemd[1]: smarthome-sync.service: Deactivated successfully.
+Dez 12 11:15:54 systapi2 systemd[1]: Finished smarthome-sync.service - Smarthome App: git pull, deploy, status report.
+Dez 12 11:20:51 systapi2 systemd[1]: Starting smarthome-sync.service - Smarthome App: git pull, deploy, status report...
+Dez 12 11:21:05 systapi2 env[709695]: report pushed
+Dez 12 11:21:05 systapi2 systemd[1]: smarthome-sync.service: Deactivated successfully.
+Dez 12 11:21:05 systapi2 systemd[1]: Finished smarthome-sync.service - Smarthome App: git pull, deploy, status report.
+Dez 12 11:21:05 systapi2 systemd[1]: smarthome-sync.service: Consumed 35.224s CPU time.
+Dez 12 11:25:51 systapi2 systemd[1]: Starting smarthome-sync.service - Smarthome App: git pull, deploy, status report...
+Dez 12 11:25:56 systapi2 systemd[1]: smarthome-sync.service: Deactivated successfully.
+Dez 12 11:25:56 systapi2 systemd[1]: Finished smarthome-sync.service - Smarthome App: git pull, deploy, status report.
+Dez 12 11:30:52 systapi2 systemd[1]: Starting smarthome-sync.service - Smarthome App: git pull, deploy, status report...
+Dez 12 11:30:56 systapi2 systemd[1]: smarthome-sync.service: Deactivated successfully.
+Dez 12 11:30:56 systapi2 systemd[1]: Finished smarthome-sync.service - Smarthome App: git pull, deploy, status report.
+Dez 12 11:35:53 systapi2 systemd[1]: Starting smarthome-sync.service - Smarthome App: git pull, deploy, status report...
+Dez 12 11:35:57 systapi2 systemd[1]: smarthome-sync.service: Deactivated successfully.
+Dez 12 11:35:57 systapi2 systemd[1]: Finished smarthome-sync.service - Smarthome App: git pull, deploy, status report.
+Dez 12 11:40:53 systapi2 systemd[1]: Starting smarthome-sync.service - Smarthome App: git pull, deploy, status report...
+Dez 12 11:41:07 systapi2 env[715120]: report pushed
+Dez 12 11:41:07 systapi2 systemd[1]: smarthome-sync.service: Deactivated successfully.
+Dez 12 11:41:07 systapi2 systemd[1]: Finished smarthome-sync.service - Smarthome App: git pull, deploy, status report.
+Dez 12 11:41:07 systapi2 systemd[1]: smarthome-sync.service: Consumed 34.140s CPU time.
+Dez 12 11:45:54 systapi2 systemd[1]: Starting smarthome-sync.service - Smarthome App: git pull, deploy, status report...
+Dez 12 11:45:58 systapi2 systemd[1]: smarthome-sync.service: Deactivated successfully.
+Dez 12 11:45:58 systapi2 systemd[1]: Finished smarthome-sync.service - Smarthome App: git pull, deploy, status report.
+Dez 12 11:50:54 systapi2 systemd[1]: Starting smarthome-sync.service - Smarthome App: git pull, deploy, status report...
+Dez 12 11:50:59 systapi2 systemd[1]: smarthome-sync.service: Deactivated successfully.
+Dez 12 11:50:59 systapi2 systemd[1]: Finished smarthome-sync.service - Smarthome App: git pull, deploy, status report.
+Dez 12 11:55:55 systapi2 systemd[1]: Starting smarthome-sync.service - Smarthome App: git pull, deploy, status report...
+Dez 12 11:56:00 systapi2 systemd[1]: smarthome-sync.service: Deactivated successfully.
+Dez 12 11:56:00 systapi2 systemd[1]: Finished smarthome-sync.service - Smarthome App: git pull, deploy, status report.
+Dez 12 12:00:56 systapi2 systemd[1]: Starting smarthome-sync.service - Smarthome App: git pull, deploy, status report...
+Dez 12 12:01:09 systapi2 env[720543]: report pushed
+Dez 12 12:01:09 systapi2 systemd[1]: smarthome-sync.service: Deactivated successfully.
+Dez 12 12:01:09 systapi2 systemd[1]: Finished smarthome-sync.service - Smarthome App: git pull, deploy, status report.
+Dez 12 12:01:09 systapi2 systemd[1]: smarthome-sync.service: Consumed 33.720s CPU time.
+Dez 12 12:05:56 systapi2 systemd[1]: Starting smarthome-sync.service - Smarthome App: git pull, deploy, status report...
+Dez 12 12:06:01 systapi2 systemd[1]: smarthome-sync.service: Deactivated successfully.
+Dez 12 12:06:01 systapi2 systemd[1]: Finished smarthome-sync.service - Smarthome App: git pull, deploy, status report.
+Dez 12 12:10:57 systapi2 systemd[1]: Starting smarthome-sync.service - Smarthome App: git pull, deploy, status report...
+Dez 12 12:11:01 systapi2 systemd[1]: smarthome-sync.service: Deactivated successfully.
+Dez 12 12:11:01 systapi2 systemd[1]: Finished smarthome-sync.service - Smarthome App: git pull, deploy, status report.
+Dez 12 12:15:58 systapi2 systemd[1]: Starting smarthome-sync.service - Smarthome App: git pull, deploy, status report...
+Dez 12 12:16:02 systapi2 systemd[1]: smarthome-sync.service: Deactivated successfully.
+Dez 12 12:16:02 systapi2 systemd[1]: Finished smarthome-sync.service - Smarthome App: git pull, deploy, status report.
+Dez 12 12:20:59 systapi2 systemd[1]: Starting smarthome-sync.service - Smarthome App: git pull, deploy, status report...
+Dez 12 12:21:13 systapi2 env[725981]: report pushed
+Dez 12 12:21:13 systapi2 systemd[1]: smarthome-sync.service: Deactivated successfully.
+Dez 12 12:21:13 systapi2 systemd[1]: Finished smarthome-sync.service - Smarthome App: git pull, deploy, status report.
+Dez 12 12:21:13 systapi2 systemd[1]: smarthome-sync.service: Consumed 37.243s CPU time.
+Dez 12 12:25:59 systapi2 systemd[1]: Starting smarthome-sync.service - Smarthome App: git pull, deploy, status report...
+Dez 12 12:26:04 systapi2 systemd[1]: smarthome-sync.service: Deactivated successfully.
+Dez 12 12:26:04 systapi2 systemd[1]: Finished smarthome-sync.service - Smarthome App: git pull, deploy, status report.
+Dez 12 12:31:00 systapi2 systemd[1]: Starting smarthome-sync.service - Smarthome App: git pull, deploy, status report...
+Dez 12 12:31:04 systapi2 systemd[1]: smarthome-sync.service: Deactivated successfully.
+Dez 12 12:31:04 systapi2 systemd[1]: Finished smarthome-sync.service - Smarthome App: git pull, deploy, status report.
+Dez 12 12:36:01 systapi2 systemd[1]: Starting smarthome-sync.service - Smarthome App: git pull, deploy, status report...
+Dez 12 12:36:05 systapi2 systemd[1]: smarthome-sync.service: Deactivated successfully.
+Dez 12 12:36:05 systapi2 systemd[1]: Finished smarthome-sync.service - Smarthome App: git pull, deploy, status report.
+Dez 12 12:41:01 systapi2 systemd[1]: Starting smarthome-sync.service - Smarthome App: git pull, deploy, status report...
+Dez 12 12:41:15 systapi2 env[731434]: report pushed
+Dez 12 12:41:15 systapi2 systemd[1]: smarthome-sync.service: Deactivated successfully.
+Dez 12 12:41:15 systapi2 systemd[1]: Finished smarthome-sync.service - Smarthome App: git pull, deploy, status report.
+Dez 12 12:41:15 systapi2 systemd[1]: smarthome-sync.service: Consumed 35.340s CPU time.
+Dez 12 12:46:02 systapi2 systemd[1]: Starting smarthome-sync.service - Smarthome App: git pull, deploy, status report...
+Dez 12 12:46:06 systapi2 systemd[1]: smarthome-sync.service: Deactivated successfully.
+Dez 12 12:46:06 systapi2 systemd[1]: Finished smarthome-sync.service - Smarthome App: git pull, deploy, status report.
+Dez 12 12:51:03 systapi2 systemd[1]: Starting smarthome-sync.service - Smarthome App: git pull, deploy, status report...
+Dez 12 12:51:07 systapi2 systemd[1]: smarthome-sync.service: Deactivated successfully.
+Dez 12 12:51:07 systapi2 systemd[1]: Finished smarthome-sync.service - Smarthome App: git pull, deploy, status report.
+Dez 12 12:56:03 systapi2 systemd[1]: Starting smarthome-sync.service - Smarthome App: git pull, deploy, status report...
+Dez 12 12:56:07 systapi2 systemd[1]: smarthome-sync.service: Deactivated successfully.
+Dez 12 12:56:07 systapi2 systemd[1]: Finished smarthome-sync.service - Smarthome App: git pull, deploy, status report.
+Dez 12 13:01:04 systapi2 systemd[1]: Starting smarthome-sync.service - Smarthome App: git pull, deploy, status report...
+Dez 12 13:01:17 systapi2 env[736845]: report pushed
+Dez 12 13:01:17 systapi2 systemd[1]: smarthome-sync.service: Deactivated successfully.
+Dez 12 13:01:17 systapi2 systemd[1]: Finished smarthome-sync.service - Smarthome App: git pull, deploy, status report.
+Dez 12 13:01:17 systapi2 systemd[1]: smarthome-sync.service: Consumed 35.011s CPU time.
+Dez 12 13:06:04 systapi2 systemd[1]: Starting smarthome-sync.service - Smarthome App: git pull, deploy, status report...
+Dez 12 13:06:09 systapi2 systemd[1]: smarthome-sync.service: Deactivated successfully.
+Dez 12 13:06:09 systapi2 systemd[1]: Finished smarthome-sync.service - Smarthome App: git pull, deploy, status report.
+Dez 12 13:11:05 systapi2 systemd[1]: Starting smarthome-sync.service - Smarthome App: git pull, deploy, status report...
+Dez 12 13:11:09 systapi2 systemd[1]: smarthome-sync.service: Deactivated successfully.
+Dez 12 13:11:09 systapi2 systemd[1]: Finished smarthome-sync.service - Smarthome App: git pull, deploy, status report.
+Dez 12 13:16:06 systapi2 systemd[1]: Starting smarthome-sync.service - Smarthome App: git pull, deploy, status report...
+Dez 12 13:16:10 systapi2 systemd[1]: smarthome-sync.service: Deactivated successfully.
+Dez 12 13:16:10 systapi2 systemd[1]: Finished smarthome-sync.service - Smarthome App: git pull, deploy, status report.
+Dez 12 13:21:06 systapi2 systemd[1]: Starting smarthome-sync.service - Smarthome App: git pull, deploy, status report...
