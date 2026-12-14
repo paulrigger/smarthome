@@ -812,6 +812,11 @@ export function DayCurve({ data, stack: all, pvKey, socKey, title, height = 200,
         <span><i className="k-hatch" />aus Akku / Netz</span>
         <span><i className="k-surplus" />Überschuss (PV über Verbrauch)</span>
       </div>
+      {(hi ?? lastIdx) !== null && m.load[hi ?? lastIdx!] !== null && (
+        <div className="chart-legend compact chart-keys" aria-live="polite">
+          <span><b>{fmt(m.load[hi ?? lastIdx!])}</b> Verbrauch gesamt</span>
+        </div>
+      )}
     </Frame>
   );
 }
